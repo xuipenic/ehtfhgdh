@@ -1,42 +1,160 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080817">
-<title>Нечто необычное ✦</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b1b">
+<title>SECRET UNIVERSE — интерактивная вселенная</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{color-scheme:dark;--bg:#080817;--text:#f5f2ff;--muted:#a7a2c5;--a:#a88bff;--b:#61e4e1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope, sans-serif;overflow-x:hidden}
-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-2}.nebula{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 25%,#5d3c9a33,transparent 38%),radial-gradient(ellipse at 82% 70%,#168e9630,transparent 42%),linear-gradient(180deg,#080817aa,#080817)}
-main{min-height:100svh;display:grid;place-items:center;padding:36px 20px;text-align:center}.wrap{width:min(900px,100%);position:relative}.tag{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border:1px solid #ffffff20;border-radius:99px;color:#c8c0ed;font-size:11px;letter-spacing:.18em;text-transform:uppercase;background:#ffffff08;backdrop-filter:blur(10px)}.dot{width:7px;height:7px;border-radius:50%;background:#6cf0d5;box-shadow:0 0 14px #6cf0d5}
-h1{font:600 clamp(52px,10vw,112px)/.96 'Space Grotesk',sans-serif;letter-spacing:-.075em;margin:28px 0 22px}h1 span{background:linear-gradient(100deg,#c8b5ff,#7ee9e2 65%,#fff);color:transparent;background-clip:text}.desc{max-width:560px;margin:0 auto;color:var(--muted);font-size:clamp(15px,2vw,18px);line-height:1.8}
-.portal{width:clamp(190px,32vw,290px);aspect-ratio:1;border-radius:50%;margin:42px auto 34px;position:relative;display:grid;place-items:center;cursor:pointer;outline:none;transition:transform .4s}.portal:hover{transform:scale(1.045)}.ring{position:absolute;inset:0;border-radius:50%;border:1px solid #b9a7ff88;box-shadow:0 0 28px #a88bff55,inset 0 0 30px #a88bff22;animation:spin 18s linear infinite}.ring:before,.ring:after{content:"";position:absolute;border-radius:50%;inset:13px;border:1px dashed #70e9e2aa}.ring:after{inset:27px;border:1px solid #ffffff30;animation:spin 12s linear infinite reverse}.core{width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#b8a3ff 7%,#6a4cc5 25%,#162d67 58%,#0b112b 75%);box-shadow:0 0 35px #a88bff,0 0 100px #7255dd88, inset -12px -18px 30px #050817;animation:pulse 3s ease-in-out infinite}.hint{font-size:12px;color:#9992bd;letter-spacing:.14em;text-transform:uppercase}
-button{font:700 14px Manrope;border:1px solid #c5b7ff55;color:#fff;background:linear-gradient(110deg,#7657bd,#327f91);padding:15px 24px;border-radius:99px;cursor:pointer;box-shadow:0 10px 40px #5c51b944;transition:.25s}button:hover{transform:translateY(-3px);box-shadow:0 14px 50px #5c51b966}
-.panel{display:none;margin:32px auto 0;max-width:650px;padding:30px;border:1px solid #ffffff20;border-radius:26px;background:#111126cc;backdrop-filter:blur(18px);box-shadow:0 20px 80px #0008;animation:appear .7s ease}.panel.show{display:block}.panel h2{font:600 clamp(27px,5vw,42px) 'Space Grotesk';margin:0 0 12px}.panel p{color:#bcb7d6;line-height:1.8;margin:0}.surprise{margin-top:22px;min-height:55px;color:#8de8df;font-weight:700;font-size:17px}
-.bottom{padding:30px 16px 45px;text-align:center;color:#686584;font-size:11px;letter-spacing:.12em}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.07);filter:hue-rotate(25deg)}}@keyframes appear{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+:root{color-scheme:dark;--bg:#090b1b;--panel:#141831;--line:#ffffff20;--text:#f5f4ff;--muted:#a8accb;--a:#a98bff;--b:#64e6dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;overflow-x:hidden;isolation:isolate}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 15%,#6545a633,transparent 40%),radial-gradient(ellipse at 85% 65%,#168f9130,transparent 40%),linear-gradient(180deg,#090b1b99,#090b1b)}
+header{min-height:88vh;display:grid;place-items:center;text-align:center;padding:70px 20px 50px;position:relative}
+.hero{max-width:900px;width:100%}.tag{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:9px 15px;background:#ffffff08;color:#c8c3eb;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.dot{width:7px;height:7px;background:#72f0d6;border-radius:50%;box-shadow:0 0 14px #72f0d6}
+h1{font:600 clamp(48px,9vw,100px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.07em;margin:25px 0 18px}
+.gradient{background:linear-gradient(100deg,#c8b5ff,#78e8e0 65%,#fff);color:transparent;background-clip:text}
+.intro{max-width:610px;margin:0 auto;color:var(--muted);line-height:1.8;font-size:clamp(14px,2vw,17px)}
+.portal{width:220px;max-width:55vw;aspect-ratio:1;margin:34px auto 20px;border:1px solid #b9a7ff99;border-radius:50%;display:grid;place-items:center;position:relative;cursor:pointer;outline:none;box-shadow:0 0 34px #a88bff44,inset 0 0 35px #a88bff22;transition:transform .3s}
+.portal:hover{transform:scale(1.05)}.portal:focus-visible{outline:3px solid var(--b);outline-offset:8px}
+.portal:before,.portal:after{content:"";position:absolute;inset:12px;border:1px dashed #70e9e2aa;border-radius:50%;animation:spin 20s linear infinite}
+.portal:after{inset:27px;border-style:solid;border-color:#ffffff55;animation-direction:reverse;animation-duration:13s}
+.orb{width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 27%,#fff 0,#c3afff 8%,#7957d0 27%,#193d70 65%,#080b1c 78%);box-shadow:0 0 36px #a88bff,0 0 90px #7255dd88;animation:pulse 3s ease-in-out infinite}
+.hint{font-size:11px;letter-spacing:.15em;color:#9c9abb;text-transform:uppercase}
+.wrap{width:min(1080px,calc(100% - 36px));margin:0 auto}
+section{padding:35px 0 80px}.section-head{text-align:center;margin-bottom:28px}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9d8cdb;font-weight:800}
+h2{font:600 clamp(30px,5vw,48px) 'Space Grotesk';letter-spacing:-.04em;margin:10px 0}.section-head p{color:var(--muted);line-height:1.7;margin:0}
+.toolbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 24px}
+button{font:700 13px Manrope,sans-serif;color:white;border:1px solid #c5b7ff55;background:linear-gradient(110deg,#7657bd,#327f91);padding:12px 18px;border-radius:99px;cursor:pointer;transition:transform .2s,filter .2s,box-shadow .2s;box-shadow:0 8px 25px #5c51b922}
+button:hover{transform:translateY(-2px);filter:brightness(1.13);box-shadow:0 12px 30px #5c51b944}button:active{transform:scale(.97)}button:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+button.secondary{background:#ffffff0a;border-color:var(--line);box-shadow:none;color:#d8d6f1}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.feature{min-height:105px;text-align:left;border:1px solid var(--line);border-radius:17px;padding:15px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:none;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.feature .ico{font-size:23px}.feature .name{font-size:12px;line-height:1.35;color:#e7e4fa}
+.feature:hover{border-color:#a98bff99;background:#a98bff18}
+.counter{color:#9fa2c4;font-size:12px;text-align:center;margin:14px 0}
+.output{min-height:110px;padding:22px;border:1px solid var(--line);border-radius:22px;background:#11162bcc;text-align:center;display:grid;place-items:center;margin-top:18px;overflow:hidden}
+.output strong{font:600 clamp(20px,3vw,28px) 'Space Grotesk'}.output p{color:var(--muted);margin:8px 0 0;line-height:1.6}
+.toast{position:fixed;z-index:20;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#202747;border:1px solid #ffffff2b;color:white;border-radius:14px;padding:13px 18px;box-shadow:0 12px 40px #0008;transition:.25s;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;padding:20px 15px 42px;color:#6e7193;font-size:10px;letter-spacing:.15em}
+body.disco{animation:disco 2s linear infinite}body.invert{filter:invert(1)}body.big-mode{font-size:120%}body.mirror .hero{transform:scaleX(-1)}body.wobble{animation:wobble .45s linear 2}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.08);filter:hue-rotate(22deg)}}@keyframes disco{0%,100%{background:#090b1b}33%{background:#20133b}66%{background:#0b3037}}@keyframes wobble{25%{transform:translateX(-5px) rotate(-.5deg)}75%{transform:translateX(5px) rotate(.5deg)}}@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}@keyframes pop{50%{transform:scale(1.12)}}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){header{min-height:85svh;padding-top:55px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.feature{min-height:95px;padding:12px}.wrap{width:min(100% - 24px,1080px)}section{padding-bottom:55px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
-<body><canvas id="stars"></canvas><div class="nebula"></div>
-<main><div class="wrap">
-<div class="tag"><i class="dot"></i> секретный эксперимент · № 067</div>
-<h1>Ты нашла<br><span>что-то необычное.</span></h1>
-<p class="desc">Это маленькая цифровая вселенная. Здесь нет правил — только любопытство. Попробуй прикоснуться к порталу.</p>
-<div class="portal" role="button" tabindex="0" aria-label="Открыть портал" onclick="openPortal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPortal()}"><div class="ring"></div><div class="core"></div></div>
-<div class="hint">нажми на светящийся шар</div>
-<div class="panel" id="panel"><h2>Портал открыт ✦</h2><p>Поздравляем! Ты только что обнаружила секретное место в интернете. Оно создано не просто так — чтобы напомнить: даже обычный день может внезапно стать интересным.</p><div class="surprise" id="surprise">Ты — редкое явление. Не забывай об этом.</div><button onclick="newMessage()">Ещё один сюрприз ↗</button></div>
-</div></main>
-<div class="bottom">MADE OF PIXELS, CURIOSITY & A LITTLE MAGIC</div>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas><div class="aurora"></div>
+<header><div class="hero">
+<div class="tag"><i class="dot"></i> SECRET UNIVERSE · 50 СЕКРЕТОВ</div>
+<h1>Добро пожаловать<br>в <span class="gradient">необычное.</span></h1>
+<p class="intro">Это не обычная страница. Здесь спрятаны 50 маленьких приколов, эффектов и мини-сюрпризов. Нажимай на портал, а потом исследуй пульт управления.</p>
+<div class="portal" id="portal" role="button" tabindex="0" aria-label="Открыть портал"><div class="orb"></div></div>
+<div class="hint">нажми на портал, чтобы начать</div>
+</div></header>
+<section id="control"><div class="wrap">
+<div class="section-head"><div class="eyebrow">секретная панель</div><h2>Пульт приколюх</h2><p>50 кнопок. 50 разных реакций. Попробуй нажать на каждую!</p></div>
+<div class="toolbar"><button id="randomBtn">🎲 Случайный прикол</button><button class="secondary" id="resetBtn">↺ Сбросить эффекты</button><button class="secondary" id="soundBtn">🔊 Звук: выкл.</button></div>
+<div class="grid" id="features"></div>
+<div class="counter" id="counter">Активировано: 0 из 50</div>
+<div class="output" aria-live="polite"><div><strong id="resultTitle">Система готова ✦</strong><p id="resultText">Выбери любую кнопку выше — посмотрим, что произойдёт.</p></div></div>
+</div></section>
+<footer>СДЕЛАНО ДЛЯ ХОРОШЕГО НАСТРОЕНИЯ · НИКАКИХ СКАЧИВАНИЙ</footer>
+<div class="toast" id="toast" role="status"></div>
 <script>
-const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let w,h,stars=[];
-function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(220,Math.floor(innerWidth/5))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.6+.25,a:Math.random()*.7+.2,s:Math.random()*.22+.04}))}
-function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.a+=Math.sin(Date.now()*.001*p.s)*.002;ctx.globalAlpha=Math.max(.15,Math.min(.9,p.a));ctx.fillStyle='#dcd5ff';ctx.beginPath();ctx.arc(p.x,p.y,p.r*devicePixelRatio,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(draw)}
-addEventListener('resize',resize);resize();draw();
-const messages=['Ты делаешь этот мир интереснее ✨','У тебя талант находить необычное.','Пусть сегодня случится что-то классное.','Не забывай, какая ты крутая.','Твоя следующая глава может быть удивительной.'];
-function openPortal(){document.getElementById('panel').classList.add('show');document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'center'});burst()}
-function newMessage(){let el=document.getElementById('surprise'),next;do{next=messages[Math.floor(Math.random()*messages.length)]}while(next===el.textContent);el.textContent=next;burst()}
-function burst(){for(let i=0;i<34;i++){let s=document.createElement('span');s.textContent=['✦','✧','·','✺'][Math.floor(Math.random()*4)];s.style.cssText='position:fixed;left:'+Math.random()*100+'vw;top:-20px;z-index:5;pointer-events:none;color:'+(Math.random()>.5?'#bba5ff':'#79e8df')+';font-size:'+(12+Math.random()*20)+'px;animation:fall '+(2+Math.random()*2)+'s linear forwards';document.body.appendChild(s);setTimeout(()=>s.remove(),4200)}}
-</script><style>@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}</style>
-</body></html>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const featureData=[
+['🌠','Звёздный дождь'],['🎉','Конфетти'],['🪩','Диско-режим'],['🌀','Вихрь'],['🌈','Радужный экран'],
+['🔮','Предсказание'],['🎲','Случайное число'],['🧠','Факт дня'],['🐱','Кот дня'],['🚀','Ракета'],
+['💬','Комплимент'],['✨','Магия курсора'],['💖','Сердечки'],['❄️','Снегопад'],['🔥','Огненный режим'],
+['👾','Ретро-режим'],['🪞','Зеркало'],['🙃','Вверх ногами'],['🌙','Ночной режим'],['☀️','Солнечный режим'],
+['🎨','Новый цвет'],['🔍','Лупа'],['📺','Глитч'],['💥','Бум!'],['🎈','Шарики'],
+['🫧','Пузырьки'],['🧩','Загадка'],['🎯','Попади в цель'],['⏱️','Таймер 5 секунд'],['🔢','Счётчик кликов'],
+['📡','Сканер настроения'],['🛸','НЛО'],['🪐','Орбита'],['⚡','Молния'],['🎵','Бип-звук'],
+['🤫','Секретное сообщение'],['🧊','Ледяной экран'],['🍀','Удача'],['🎭','Смена настроения'],['🧸','Милота'],
+['📸','Снимок момента'],['🧭','Компас'],['🧪','Эксперимент'],['🧲','Магнит'],['🧨','Фейерверк'],
+['🕹️','Аркадный режим'],['🌌','Галактика'],['🔔','Сюрприз'],['🏆','Трофей'],['👑','Корона дня']
+];
+let activated=new Set(),clicks=0,soundOn=false,audio=null,toastTimer=null,themeIndex=0,zoomOn=false,gravityOn=false;
+const colors=['#a98bff','#64e6dc','#ff8db7','#ffc66e','#83aaff','#a5ee9b'];
+const facts=['У осьминога три сердца.','Бананы — ягоды с точки зрения ботаники.','У космоса нет единого центра.','Мёд может храниться очень долго.','У каждого человека уникальный рисунок языка.'];
+const cats=['Кот-космонавт 🧑‍🚀','Кот-учёный 🥼','Кот-волшебник 🪄','Кот-пират 🏴‍☠️','Кот-босс 😎'];
+const predictions=['Сегодня тебя ждёт маленькая радость.','Скоро появится повод улыбнуться.','Твоя идея окажется лучше, чем ты думаешь.','Удача уже где-то рядом.','Впереди что-то интересное!'];
+const compliments=['Ты удивительно классная.','У тебя отличный вкус на приключения.','Твоя энергия заряжает комнату.','Ты умеешь делать обычное необычным.','Сегодня твой день — пользуйся!'];
+const riddles=[['Что можно увидеть с закрытыми глазами?','Сон 😴'],['Чем больше из неё берёшь, тем больше она становится. Что это?','Яма 🕳️'],['Что всегда идёт, но никуда не приходит?','Часы ⏰']];
+const result=(title,text)=>{$('resultTitle').textContent=title;$('resultText').textContent=text};
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+function beep(freq=520,duration=.12){if(!soundOn)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;o.type='sine';g.gain.value=.045;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
+function particle(symbol,color){for(let i=0;i<35;i++){const el=document.createElement('span');el.textContent=symbol;el.style.cssText='position:fixed;left:'+Math.random()*100+'vw;top:-25px;z-index:15;pointer-events:none;color:'+color+';font-size:'+(12+Math.random()*22)+'px;animation:fall '+(2+Math.random()*2)+'s linear forwards';document.body.appendChild(el);setTimeout(()=>el.remove(),4300)}}
+function starfield(){const c=$('stars'),ctx=c.getContext('2d');if(!ctx)return;let w=0,h=0,stars=[];function resize(){const d=Math.min(devicePixelRatio||1,2);w=c.width=Math.floor(innerWidth*d);h=c.height=Math.floor(innerHeight*d);c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';stars=Array.from({length:Math.min(180,Math.floor(innerWidth/6))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,a:Math.random()*.7+.2,s:Math.random()*.7+.2}))}function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.a+=Math.sin(Date.now()*.001*p.s)*.002;ctx.globalAlpha=Math.max(.15,Math.min(.9,p.a));ctx.fillStyle='#e3ddff';ctx.beginPath();ctx.arc(p.x,p.y,p.r*(Math.min(devicePixelRatio||1,2)),0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw()}
+function render(){const root=$('features');featureData.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.className='feature';b.dataset.index=String(i);const icon=document.createElement('span');icon.className='ico';icon.textContent=f[0];const name=document.createElement('span');name.className='name';name.textContent=String(i+1).padStart(2,'0')+' · '+f[1];b.append(icon,name);root.appendChild(b)})}
+function updateCount(){$('counter').textContent='Активировано: '+activated.size+' из 50'}
+function reset(){document.body.classList.remove('disco','invert','big-mode','mirror','wobble');document.body.style.removeProperty('transform');document.body.style.removeProperty('background');document.documentElement.style.removeProperty('--a');document.documentElement.style.removeProperty('--b');$('portal').style.removeProperty('filter');$('portal').style.removeProperty('transform');document.body.style.cursor='';zoomOn=false;gravityOn=false;activated.clear();updateCount();result('Всё чисто ✦','Эффекты сброшены. Можно начинать заново!');toast('Вселенная перезагружена')}
+function run(i){if(!Number.isInteger(i)||i<0||i>=50)return;clicks++;activated.add(i);updateCount();beep(360+i*9,.09);const pick=a=>a[Math.floor(Math.random()*a.length)];switch(i){
+case 0:particle('✦','#c6b7ff');result('Звёздный дождь','Загадай желание!');break;
+case 1:particle('✹','#ffb8d1');result('Праздник!','Конфетти уже летит.');break;
+case 2:document.body.classList.toggle('disco');result('Диско!','Цвета меняются сами. Нажми ещё раз, чтобы выключить.');break;
+case 3:$('portal').style.transform='rotate(720deg)';setTimeout(()=>$('portal').style.removeProperty('transform'),1200);result('Вихрь','Портал закрутился!');break;
+case 4:document.documentElement.style.setProperty('--a',pick(colors));document.documentElement.style.setProperty('--b',pick(colors));result('Радуга','Цвет вселенной изменён.');break;
+case 5:result('Предсказание 🔮',pick(predictions));break;
+case 6:result('Случайное число 🎲','Тебе выпало: '+(1+Math.floor(Math.random()*1000)));break;
+case 7:result('Факт дня 🧠',pick(facts));break;
+case 8:result('Кот дня 🐱',pick(cats));break;
+case 9:particle('🚀','#9cecff');result('Старт!','Ракета отправилась исследовать галактику.');break;
+case 10:result('Комплимент 💬',pick(compliments));break;
+case 11:document.body.style.cursor=document.body.style.cursor==='crosshair'?'':'crosshair';result('Магия курсора','Курсор изменён. Нажми ещё раз, чтобы вернуть.');break;
+case 12:particle('♥','#ff8db7');result('Сердечки','Немного любви в космосе.');break;
+case 13:particle('❄','#b8e9ff');result('Снегопад','Пошёл цифровой снег.');break;
+case 14:document.body.style.setProperty('background','radial-gradient(circle at 50% 50%,#692c21,#100b19 70%)');result('Огненный режим','Жарковато! Сбрось эффекты, чтобы вернуть фон.');break;
+case 15:document.documentElement.style.setProperty('--a','#43ff9b');document.documentElement.style.setProperty('--b','#b8ff5b');result('Ретро-режим','Зелёная матрица активирована.');break;
+case 16:document.body.classList.toggle('mirror');result('Зеркало','Страница отражена по горизонтали. Нажми снова, чтобы вернуть.');break;
+case 17:document.body.classList.toggle('invert');result('Вверх ногами?','Цвета перевернулись! Нажми снова, чтобы отменить.');break;
+case 18:document.documentElement.style.setProperty('--bg','#03040c');result('Ночной режим','Ещё темнее уже некуда.');break;
+case 19:document.documentElement.style.setProperty('--bg','#28304a');result('Солнечный режим','Включён мягкий рассвет.');break;
+case 20:document.documentElement.style.setProperty('--a',pick(colors));document.documentElement.style.setProperty('--b',pick(colors));result('Новый цвет','Палитра случайно обновлена.');break;
+case 21:zoomOn=!zoomOn;document.body.style.zoom=zoomOn?'1.12':'1';result('Лупа',zoomOn?'Страница увеличена.':'Обычный масштаб восстановлен.');break;
+case 22:document.body.classList.toggle('wobble');result('Глитч','Реальность слегка дрогнула.');break;
+case 23:particle('✹','#ffc66e');document.body.classList.add('wobble');setTimeout(()=>document.body.classList.remove('wobble'),1000);result('Бум!','Безопасный цифровой взрыв!');break;
+case 24:particle('🎈','#ff9dbb');result('Шарики','Воображаемая вечеринка началась.');break;
+case 25:particle('🫧','#87e9ff');result('Пузырьки','Пузыри улетают в космос.');break;
+case 26:{const r=pick(riddles);result('Загадка 🧩',r[0]+' Ответ: '+r[1]);break}
+case 27:result('Попади в цель 🎯','Твоя цель на сегодня: сделать что-нибудь приятное для себя.');break;
+case 28:result('Таймер запущен ⏱️','Пять секунд начинаются сейчас…');let n=5;$('resultText').textContent='Осталось: '+n;const timer=setInterval(()=>{n--;$('resultText').textContent=n>0?'Осталось: '+n:'Время вышло! 🎉';if(n<=0)clearInterval(timer)},1000);break;
+case 29:result('Счётчик кликов 🔢','Ты нажала на кнопки '+clicks+' раз(а).');break;
+case 30:result('Сканер настроения 📡','Результат: 100% любопытства и 0% скуки.');break;
+case 31:particle('🛸','#9eeeff');result('НЛО замечено','Оно прилетело посмотреть, что ты тут делаешь.');break;
+case 32:$('portal').style.filter='hue-rotate(140deg)';result('Орбита','Портал получил новую орбитальную окраску.');break;
+case 33:particle('⚡','#fff2a8');result('Молния','Заряд энергии получен!');break;
+case 34:beep(880,.25);result('Бип!','Проверка звука. Если звук включён — ты услышала сигнал.');break;
+case 35:result('Секретное сообщение 🤫','Псс… ты нашла 36-й секрет. Продолжай исследование!');break;
+case 36:document.documentElement.style.setProperty('--bg','#102b42');result('Ледяной экран','Всё замёрзло… почти.');break;
+case 37:result('Удача 🍀','Твой счастливый символ сегодня: ✦');break;
+case 38:result('Смена настроения 🎭',pick(['Сегодня режим: исследователь.','Сегодня режим: звезда.','Сегодня режим: главный герой.','Сегодня режим: магия.']));break;
+case 39:result('Милота 🧸','Отправляем виртуального плюшевого мишку: 🧸');break;
+case 40:result('Снимок момента 📸','Вообрази, что этот момент попал на обложку журнала «Любопытство».');break;
+case 41:result('Компас 🧭','Направление дня: вперёд, к интересному!');break;
+case 42:result('Эксперимент 🧪','Смешали 1 каплю любопытства и 99 капель фантазии. Получилось вау.');break;
+case 43:result('Магнит 🧲','Все хорошие события притягиваются к тебе.');break;
+case 44:particle('✺','#ffc66e');particle('✦','#bba5ff');result('Фейерверк','Небо озарилось цифровыми искрами!');break;
+case 45:result('Аркадный режим 🕹️','Твой текущий счёт: '+(clicks*10)+' очков.');break;
+case 46:document.documentElement.style.setProperty('--a','#66aaff');document.documentElement.style.setProperty('--b','#d29aff');particle('✧','#b8a7ff');result('Галактика','Ты открыла новый сектор вселенной.');break;
+case 47:toast('Дзынь! Это секретный звонок 🔔');result('Сюрприз','Тебе пришло уведомление: ты молодец!');break;
+case 48:result('Трофей 🏆','Награда «Исследователь портала» получена!');break;
+case 49:result('Корона дня 👑','Сегодня ты официально главный герой этой вселенной.');particle('👑','#ffe18c');break;
+}}
+$('features').addEventListener('click',e=>{const b=e.target.closest('button[data-index]');if(b)run(Number(b.dataset.index))});
+$('portal').addEventListener('click',()=>{document.getElementById('control').scrollIntoView({behavior:'smooth'});toast('Пульт управления разблокирован ✦');particle('✦','#bba5ff')});
+$('portal').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('portal').click()}});
+$('randomBtn').addEventListener('click',()=>run(Math.floor(Math.random()*50)));
+$('resetBtn').addEventListener('click',reset);
+$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 Звук: вкл.':'🔊 Звук: выкл.';if(soundOn)beep(660,.12);toast(soundOn?'Звук включён':'Звук выключен')});
+render();starfield();updateCount();
+})();
+</script>
+</body>
+</html>
