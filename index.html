@@ -44,6 +44,19 @@ body.disco{animation:disco 2s linear infinite}body.invert{filter:invert(1)}body.
 @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){header{min-height:85svh;padding-top:55px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.feature{min-height:95px;padding:12px}.wrap{width:min(100% - 24px,1080px)}section{padding-bottom:55px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* PLANET PLAYGROUND */
+#planetLab{padding:70px 0 90px;background:linear-gradient(180deg,transparent,#080d20cc 15%,#080d20cc 85%,transparent)}
+.lab-shell{border:1px solid #8d9bff44;border-radius:26px;overflow:hidden;background:#070d20;box-shadow:0 25px 90px #0008}
+.lab-top{padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(110deg,#171b3b,#102b3d);border-bottom:1px solid #ffffff1c}
+.lab-title{font:600 22px 'Space Grotesk';letter-spacing:-.04em}.lab-sub{font-size:12px;color:#aeb6d8;margin-top:4px}
+.lab-actions{display:flex;gap:8px;flex-wrap:wrap}.lab-actions button{padding:10px 14px;font-size:12px}
+#spaceCanvas{display:block;width:100%;height:520px;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 50%,#111b3b,#050916 70%)}
+#spaceCanvas.dragging{cursor:grabbing}
+.lab-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 20px;color:#aeb6d8;font-size:12px;border-top:1px solid #ffffff18}
+.lab-tip{color:#b9c4ed}
+@media(max-width:600px){#spaceCanvas{height:430px}.lab-top{padding:18px}.lab-title{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -62,6 +75,16 @@ body.disco{animation:disco 2s linear infinite}body.invert{filter:invert(1)}body.
 <div class="counter" id="counter">Активировано: 0 из 50</div>
 <div class="output" aria-live="polite"><div><strong id="resultTitle">Система готова ✦</strong><p id="resultText">Выбери любую кнопку выше — посмотрим, что произойдёт.</p></div></div>
 </div></section>
+
+<section id="planetLab"><div class="wrap">
+<div class="section-head"><div class="eyebrow">ОТКРЫТЫЙ КОСМОС · SANDBOX</div><h2>Планетарная лаборатория</h2><p>Хватай планеты мышкой или пальцем, перетаскивай и устраивай собственную галактику.</p></div>
+<div class="lab-shell">
+<div class="lab-top"><div><div class="lab-title">🪐 ORBIT PLAYGROUND</div><div class="lab-sub">Свободная гравитационная песочница</div></div>
+<div class="lab-actions"><button id="addPlanet">＋ Планета</button><button id="addMoon" class="secondary">🌙 Луна</button><button id="gravityToggle" class="secondary">☀️ Гравитация: выкл.</button><button id="scatterPlanets" class="secondary">✦ Разбросать</button><button id="clearPlanets" class="secondary">↺ Очистить</button></div></div>
+<canvas id="spaceCanvas" aria-label="Космическая песочница с перетаскиваемыми планетами"></canvas>
+<div class="lab-bottom"><span id="planetCount">Планет: 0</span><span class="lab-tip">Зажми планету и перемещай · Двойной клик — новая планета</span><span>✨ Создай свою систему</span></div>
+</div></div></section>
+
 <footer>СДЕЛАНО ДЛЯ ХОРОШЕГО НАСТРОЕНИЯ · НИКАКИХ СКАЧИВАНИЙ</footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -154,6 +177,46 @@ $('randomBtn').addEventListener('click',()=>run(Math.floor(Math.random()*50)));
 $('resetBtn').addEventListener('click',reset);
 $('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 Звук: вкл.':'🔊 Звук: выкл.';if(soundOn)beep(660,.12);toast(soundOn?'Звук включён':'Звук выключен')});
 render();starfield();updateCount();
+
+/* Interactive planet sandbox */
+(function(){
+ const canvas=document.getElementById('spaceCanvas'); if(!canvas)return;
+ const ctx=canvas.getContext('2d'); const count=document.getElementById('planetCount');
+ const palette=['#7b8cff','#68d9d0','#f3a6d5','#e8bd78','#9a86ee','#72b8ee','#b4e58b','#f08d83'];
+ let w=0,h=0,dpr=1,planets=[],stars=[],drag=null,gravity=false,last=0;
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.floor(w*h/4200)},()=>({x:Math.random()*w,y:Math.random()*h,r:rand(.4,1.5),a:rand(.15,.8)}));}
+ function make(x=rand(35,w-35),y=rand(35,h-35),r=rand(12,25)){planets.push({x,y,vx:rand(-.45,.45),vy:rand(-.45,.45),r,color:palette[Math.floor(Math.random()*palette.length)],phase:rand(0,6.28),ring:Math.random()<.22});updateCount();}
+ function updateCount(){count.textContent='Планет: '+planets.length;}
+ function seed(){planets=[];make(w*.5,h*.5,31);make(w*.27,h*.35,19);make(w*.73,h*.3,24);make(w*.33,h*.72,13);make(w*.77,h*.7,16);updateCount();}
+ function pos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+ function hit(p,x,y){return Math.hypot(p.x-x,p.y-y)<p.r+8;}
+ canvas.addEventListener('pointerdown',e=>{const q=pos(e);for(let i=planets.length-1;i>=0;i--){if(hit(planets[i],q.x,q.y)){drag=planets[i];canvas.classList.add('dragging');canvas.setPointerCapture(e.pointerId);drag.vx=drag.vy=0;return;}}});
+ canvas.addEventListener('pointermove',e=>{if(!drag)return;const q=pos(e);drag.x=q.x;drag.y=q.y;});
+ function release(){drag=null;canvas.classList.remove('dragging');}
+ canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
+ canvas.addEventListener('dblclick',e=>{const q=pos(e);make(q.x,q.y,rand(13,25));});
+ document.getElementById('addPlanet').addEventListener('click',()=>make(rand(35,w-35),rand(35,h-35)));
+ document.getElementById('addMoon').addEventListener('click',()=>{const p=planets[Math.floor(Math.random()*planets.length)];if(p)make(p.x+rand(-65,65),p.y+rand(-65,65),rand(7,12));else make();});
+ document.getElementById('gravityToggle').addEventListener('click',e=>{gravity=!gravity;e.currentTarget.textContent=gravity?'☀️ Гравитация: вкл.':'☀️ Гравитация: выкл.';});
+ document.getElementById('scatterPlanets').addEventListener('click',()=>{planets.forEach(p=>{p.vx=rand(-3,3);p.vy=rand(-3,3);});});
+ document.getElementById('clearPlanets').addEventListener('click',()=>{planets=[];updateCount();});
+ function drawPlanet(p,t){ctx.save();ctx.translate(p.x,p.y);if(p.ring){ctx.strokeStyle=p.color+'99';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(0,0,p.r*1.65,p.r*.48,-.35,0,Math.PI*2);ctx.stroke();}
+ const g=ctx.createRadialGradient(-p.r*.35,-p.r*.4,1,0,0,p.r*1.25);g.addColorStop(0,'#ffffff');g.addColorStop(.12,p.color);g.addColorStop(1,'#10152d');ctx.shadowColor=p.color;ctx.shadowBlur=18;ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,p.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+ ctx.globalAlpha=.18;ctx.strokeStyle='#fff';ctx.lineWidth=1;for(let k=-1;k<=1;k++){ctx.beginPath();ctx.ellipse(0,k*p.r*.22,p.r*.82,p.r*.18,0,0,Math.PI*2);ctx.stroke();}ctx.restore();}
+ function frame(t){const dt=Math.min((t-last)/16.67||1,2);last=t;ctx.clearRect(0,0,w,h);
+ const bg=ctx.createRadialGradient(w*.5,h*.5,5,w*.5,h*.5,Math.max(w,h)*.75);bg.addColorStop(0,'#111d3b');bg.addColorStop(1,'#040817');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ for(const s of stars){ctx.globalAlpha=s.a*(.75+.25*Math.sin(t*.001+s.x));ctx.fillStyle='#dce7ff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
+ if(gravity&&!drag){const cx=w/2,cy=h/2;for(const p of planets){const dx=cx-p.x,dy=cy-p.y,dist=Math.max(70,Math.hypot(dx,dy));p.vx+=dx/dist*.012*dt;p.vy+=dy/dist*.012*dt;}}
+ for(let i=0;i<planets.length;i++){const p=planets[i];if(!drag||p!==drag){p.x+=p.vx*dt;p.y+=p.vy*dt;}p.vx*=.999;p.vy*=.999;
+ if(p.x<p.r||p.x>w-p.r)p.vx*=-.85;if(p.y<p.r||p.y>h-p.r)p.vy*=-.85;p.x=Math.max(p.r,Math.min(w-p.r,p.x));p.y=Math.max(p.r,Math.min(h-p.r,p.y));
+ for(let j=i+1;j<planets.length;j++){const b=planets[j],dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy),min=p.r+b.r;if(d>0&&d<min){const nx=dx/d,ny=dy/d,over=(min-d)/2;if(p!==drag){p.x-=nx*over;p.y-=ny*over;}if(b!==drag){b.x+=nx*over;b.y+=ny*over;}const rel=(b.vx-p.vx)*nx+(b.vy-p.vy)*ny;if(rel<0){if(p!==drag){p.vx+=rel*nx*.7;p.vy+=rel*ny*.7;}if(b!==drag){b.vx-=rel*nx*.7;b.vy-=rel*ny*.7;}}}}
+ drawPlanet(p,t);}
+ if(gravity){ctx.beginPath();ctx.arc(w/2,h/2,10,0,Math.PI*2);const sun=ctx.createRadialGradient(w/2-3,h/2-3,1,w/2,h/2,18);sun.addColorStop(0,'#fff6b0');sun.addColorStop(.4,'#ffb94d');sun.addColorStop(1,'#ff7c38');ctx.fillStyle=sun;ctx.shadowColor='#ffb94d';ctx.shadowBlur=30;ctx.fill();ctx.shadowBlur=0;}
+ requestAnimationFrame(frame);}
+ addEventListener('resize',()=>{resize();});resize();seed();requestAnimationFrame(frame);
+})();
+
 })();
 </script>
 </body>
