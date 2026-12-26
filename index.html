@@ -1,135 +1,76 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b1b">
-<title>SECRET UNIVERSE — интерактивная вселенная</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>ОТЗЫВ — честные отзывы обо всём</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{color-scheme:dark;--bg:#090b1b;--panel:#141831;--line:#ffffff20;--text:#f5f4ff;--muted:#a8accb;--a:#a98bff;--b:#64e6dc}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;overflow-x:hidden;isolation:isolate}
-#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 15%,#6545a633,transparent 40%),radial-gradient(ellipse at 85% 65%,#168f9130,transparent 40%),linear-gradient(180deg,#090b1b99,#090b1b)}
-header{min-height:88vh;display:grid;place-items:center;text-align:center;padding:70px 20px 50px;position:relative}
-.hero{max-width:900px;width:100%}.tag{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:9px 15px;background:#ffffff08;color:#c8c3eb;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-.dot{width:7px;height:7px;background:#72f0d6;border-radius:50%;box-shadow:0 0 14px #72f0d6}
-h1{font:600 clamp(48px,9vw,100px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.07em;margin:25px 0 18px}
-.gradient{background:linear-gradient(100deg,#c8b5ff,#78e8e0 65%,#fff);color:transparent;background-clip:text}
-.intro{max-width:610px;margin:0 auto;color:var(--muted);line-height:1.8;font-size:clamp(14px,2vw,17px)}
-.portal{width:220px;max-width:55vw;aspect-ratio:1;margin:34px auto 20px;border:1px solid #b9a7ff99;border-radius:50%;display:grid;place-items:center;position:relative;cursor:pointer;outline:none;box-shadow:0 0 34px #a88bff44,inset 0 0 35px #a88bff22;transition:transform .3s}
-.portal:hover{transform:scale(1.05)}.portal:focus-visible{outline:3px solid var(--b);outline-offset:8px}
-.portal:before,.portal:after{content:"";position:absolute;inset:12px;border:1px dashed #70e9e2aa;border-radius:50%;animation:spin 20s linear infinite}
-.portal:after{inset:27px;border-style:solid;border-color:#ffffff55;animation-direction:reverse;animation-duration:13s}
-.orb{width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 27%,#fff 0,#c3afff 8%,#7957d0 27%,#193d70 65%,#080b1c 78%);box-shadow:0 0 36px #a88bff,0 0 90px #7255dd88;animation:pulse 3s ease-in-out infinite}
-.hint{font-size:11px;letter-spacing:.15em;color:#9c9abb;text-transform:uppercase}
-.wrap{width:min(1080px,calc(100% - 36px));margin:0 auto}
-section{padding:35px 0 80px}.section-head{text-align:center;margin-bottom:28px}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9d8cdb;font-weight:800}
-h2{font:600 clamp(30px,5vw,48px) 'Space Grotesk';letter-spacing:-.04em;margin:10px 0}.section-head p{color:var(--muted);line-height:1.7;margin:0}
-.toolbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 24px}
-button{font:700 13px Manrope,sans-serif;color:white;border:1px solid #c5b7ff55;background:linear-gradient(110deg,#7657bd,#327f91);padding:12px 18px;border-radius:99px;cursor:pointer;transition:transform .2s,filter .2s,box-shadow .2s;box-shadow:0 8px 25px #5c51b922}
-button:hover{transform:translateY(-2px);filter:brightness(1.13);box-shadow:0 12px 30px #5c51b944}button:active{transform:scale(.97)}button:focus-visible{outline:2px solid var(--b);outline-offset:3px}
-button.secondary{background:#ffffff0a;border-color:var(--line);box-shadow:none;color:#d8d6f1}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.feature{min-height:105px;text-align:left;border:1px solid var(--line);border-radius:17px;padding:15px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:none;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.feature .ico{font-size:23px}.feature .name{font-size:12px;line-height:1.35;color:#e7e4fa}
-.feature:hover{border-color:#a98bff99;background:#a98bff18}
-.counter{color:#9fa2c4;font-size:12px;text-align:center;margin:14px 0}
-.output{min-height:110px;padding:22px;border:1px solid var(--line);border-radius:22px;background:#11162bcc;text-align:center;display:grid;place-items:center;margin-top:18px;overflow:hidden}
-.output strong{font:600 clamp(20px,3vw,28px) 'Space Grotesk'}.output p{color:var(--muted);margin:8px 0 0;line-height:1.6}
-.toast{position:fixed;z-index:20;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#202747;border:1px solid #ffffff2b;color:white;border-radius:14px;padding:13px 18px;box-shadow:0 12px 40px #0008;transition:.25s;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
-footer{text-align:center;padding:20px 15px 42px;color:#6e7193;font-size:10px;letter-spacing:.15em}
-body.disco{animation:disco 2s linear infinite}body.invert{filter:invert(1)}body.big-mode{font-size:120%}body.mirror .hero{transform:scaleX(-1)}body.wobble{animation:wobble .45s linear 2}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.08);filter:hue-rotate(22deg)}}@keyframes disco{0%,100%{background:#090b1b}33%{background:#20133b}66%{background:#0b3037}}@keyframes wobble{25%{transform:translateX(-5px) rotate(-.5deg)}75%{transform:translateX(5px) rotate(.5deg)}}@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}@keyframes pop{50%{transform:scale(1.12)}}
-@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){header{min-height:85svh;padding-top:55px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.feature{min-height:95px;padding:12px}.wrap{width:min(100% - 24px,1080px)}section{padding-bottom:55px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-
-/* PLANET PLAYGROUND */
-#planetLab{padding:70px 0 90px;background:linear-gradient(180deg,transparent,#080d20cc 15%,#080d20cc 85%,transparent)}
-.lab-shell{border:1px solid #8d9bff44;border-radius:26px;overflow:hidden;background:#070d20;box-shadow:0 25px 90px #0008}
-.lab-top{padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(110deg,#171b3b,#102b3d);border-bottom:1px solid #ffffff1c}
-.lab-title{font:600 22px 'Space Grotesk';letter-spacing:-.04em}.lab-sub{font-size:12px;color:#aeb6d8;margin-top:4px}
-.lab-actions{display:flex;gap:8px;flex-wrap:wrap}.lab-actions button{padding:10px 14px;font-size:12px}
-#spaceCanvas{display:block;width:100%;height:520px;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 50%,#111b3b,#050916 70%)}
-#spaceCanvas.dragging{cursor:grabbing}
-.lab-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 20px;color:#aeb6d8;font-size:12px;border-top:1px solid #ffffff18}
-.lab-tip{color:#b9c4ed}
-@media(max-width:600px){#spaceCanvas{height:430px}.lab-top{padding:18px}.lab-title{font-size:19px}}
-
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141d32;--line:#ffffff18;--text:#f4f6ff;--muted:#9daac3;--a:#8b9cff;--b:#55dfc3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#29366b66,transparent 38%),radial-gradient(ellipse at 90% 35%,#155d5b33,transparent 35%),var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;min-height:100vh}
+header{padding:22px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1020df;backdrop-filter:blur(16px);z-index:5}
+.logo{font:700 24px 'Space Grotesk';letter-spacing:-1.5px}.logo span{color:var(--b)}nav{display:flex;gap:20px}nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:700}nav a:hover{color:white}
+.wrap{width:min(1050px,calc(100% - 32px));margin:auto}
+.hero{padding:78px 0 46px;text-align:center}.pill{display:inline-block;padding:8px 13px;border:1px solid #8b9cff55;background:#8b9cff12;border-radius:99px;color:#c7d0ff;font-size:11px;letter-spacing:.15em;font-weight:800}
+h1{font:700 clamp(42px,8vw,76px)/1.02 'Space Grotesk';letter-spacing:-.065em;margin:20px 0 14px}.grad{background:linear-gradient(100deg,#aebaff,#63e8d0);background-clip:text;color:transparent}
+.hero p{max-width:620px;margin:0 auto;color:var(--muted);line-height:1.8;font-size:15px}
+.stats{display:flex;justify-content:center;gap:38px;margin:34px 0 0;flex-wrap:wrap}.stat strong{display:block;font:700 25px 'Space Grotesk'}.stat small{color:var(--muted);font-size:11px}
+main{padding:18px 0 80px}.section-title{font:700 28px 'Space Grotesk';letter-spacing:-1px;margin:0 0 7px}.sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+.panel{background:#121b30d9;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 60px #0002}
+.controls{display:grid;grid-template-columns:1fr 190px;gap:10px;margin-bottom:15px}
+input,select,textarea{width:100%;border:1px solid #ffffff20;background:#0b1325;color:var(--text);border-radius:12px;padding:13px 14px;font:500 13px Manrope;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#8b9cff}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.chip{border:1px solid var(--line);background:#ffffff08;color:#bdc7dc;border-radius:99px;padding:9px 13px;font:700 11px Manrope;cursor:pointer}.chip.active,.chip:hover{background:#8b9cff25;border-color:#8b9cff88;color:#fff}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.review{background:linear-gradient(145deg,#1a2740,#111a2c);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}
+.review-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.review h3{font-size:15px;margin:0 0 6px}.meta{font-size:11px;color:var(--muted)}.stars{color:#ffd477;letter-spacing:2px;white-space:nowrap;font-size:13px}.review p{font-size:13px;line-height:1.65;color:#d1d9e9;margin:14px 0 0;overflow-wrap:anywhere}.tag{display:inline-block;margin-top:13px;color:#aebaff;background:#8b9cff17;padding:5px 9px;border-radius:99px;font-size:10px}
+.empty{padding:35px 15px;text-align:center;color:var(--muted);border:1px dashed #ffffff25;border-radius:16px;grid-column:1/-1}
+.form-section{margin-top:58px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}label{display:block;font-size:11px;color:#b8c4dc;font-weight:800;margin:0 0 7px}
+.rating{display:flex;gap:7px;align-items:center}.star-btn{border:0;background:transparent;box-shadow:none;color:#64718b;padding:0 2px;font-size:29px;cursor:pointer}.star-btn.selected{color:#ffd477}.rating-hint{font-size:11px;color:var(--muted);margin-left:8px}
+button.primary{border:0;border-radius:12px;padding:14px 20px;background:linear-gradient(110deg,#7589f6,#35bfae);color:#071322;font:800 13px Manrope;cursor:pointer}button.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.note{color:#7f8da8;font-size:11px;line-height:1.6;margin-top:12px}
+footer{text-align:center;border-top:1px solid var(--line);padding:27px 15px 38px;color:#75819b;font-size:11px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#243654;border:1px solid #ffffff2b;border-radius:12px;padding:13px 18px;transition:.2s;z-index:9;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:650px){header{padding:17px 16px}.logo{font-size:21px}nav{gap:12px}nav a{font-size:11px}.hero{padding:60px 0 35px}.controls{grid-template-columns:1fr}.review-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:16px}.stats{gap:24px}}
 </style>
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas><div class="aurora"></div>
-<header><div class="hero">
-<div class="tag"><i class="dot"></i> SECRET UNIVERSE · PLANET SANDBOX</div>
-<h1>Добро пожаловать<br>в <span class="gradient">необычное.</span></h1>
-<p class="intro">Исследуй собственную вселенную: создавай планеты, меняй их орбиты и устраивай космические эксперименты прямо на экране.</p>
-<div class="portal" id="portal" role="button" tabindex="0" aria-label="Открыть портал"><div class="orb"></div></div>
-<div class="hint">нажми на портал, чтобы перейти к планетам</div>
-</div></header>
-<section id="planetLab"><div class="wrap">
-<div class="section-head"><div class="eyebrow">ОТКРЫТЫЙ КОСМОС · SANDBOX</div><h2>Планетарная лаборатория</h2><p>Хватай планеты мышкой или пальцем, перетаскивай и устраивай собственную галактику.</p></div>
-<div class="lab-shell">
-<div class="lab-top"><div><div class="lab-title">🪐 ORBIT PLAYGROUND</div><div class="lab-sub">Свободная гравитационная песочница</div></div>
-<div class="lab-actions"><button id="addPlanet">＋ Планета</button><button id="addMoon" class="secondary">🌙 Луна</button><button id="gravityToggle" class="secondary">☀️ Гравитация: выкл.</button><button id="scatterPlanets" class="secondary">✦ Разбросать</button><button id="clearPlanets" class="secondary">↺ Очистить</button></div></div>
-<canvas id="spaceCanvas" aria-label="Космическая песочница с перетаскиваемыми планетами"></canvas>
-<div class="lab-bottom"><span id="planetCount">Планет: 0</span><span class="lab-tip">Зажми планету и перемещай · Двойной клик — новая планета</span><span>✨ Создай свою систему</span></div>
-</div></div></section>
-
-<footer>СДЕЛАНО ДЛЯ ХОРОШЕГО НАСТРОЕНИЯ · НИКАКИХ СКАЧИВАНИЙ</footer>
-<div class="toast" id="toast" role="status"></div>
+<header><div class="logo">ОТЗЫВ<span>.</span></div><nav><a href="#reviews">Отзывы</a><a href="#write">Написать отзыв</a></nav></header>
+<div class="wrap">
+<section class="hero"><span class="pill">МЕСТО ДЛЯ ТВОЕГО МНЕНИЯ</span><h1>Можно оценить<br><span class="grad">вообще всё.</span></h1><p>Игры, фильмы, приложения, техника, места, еда, музыка и любые другие вещи. Читай мнения и делись своим опытом.</p>
+<div class="stats"><div class="stat"><strong id="totalCount">0</strong><small>ОТЗЫВОВ</small></div><div class="stat"><strong id="categoryCount">8</strong><small>КАТЕГОРИЙ</small></div><div class="stat"><strong>∞</strong><small>ТЕМ ДЛЯ ОЦЕНКИ</small></div></div></section>
+<main id="reviews"><h2 class="section-title">Свежие отзывы</h2><p class="sub">Ищи нужную тему или выбери категорию.</p>
+<div class="panel"><div class="controls"><input id="search" type="search" placeholder="Поиск по названию и тексту…"><select id="sort"><option value="new">Сначала новые</option><option value="high">Сначала высокая оценка</option><option value="low">Сначала низкая оценка</option></select></div>
+<div class="categories" id="categories"></div><div class="review-grid" id="reviewList"></div></div>
+<section class="form-section" id="write"><h2 class="section-title">Оставить отзыв</h2><p class="sub">Расскажи, что думаешь. Отзыв появится в списке на этом устройстве.</p>
+<div class="panel"><form id="reviewForm"><div class="form-grid">
+<div><label for="item">Что оцениваем?</label><input id="item" maxlength="70" placeholder="Например, Minecraft" required></div>
+<div><label for="category">Категория</label><select id="category"><option>Игры</option><option>Фильмы и сериалы</option><option>Приложения и сайты</option><option>Техника</option><option>Еда и напитки</option><option>Места</option><option>Музыка</option><option>Другое</option></select></div>
+<div class="full"><label>Твоя оценка</label><div class="rating" id="rating"><button class="star-btn selected" type="button" data-value="1" aria-label="1 звезда">★</button><button class="star-btn selected" type="button" data-value="2" aria-label="2 звезды">★</button><button class="star-btn selected" type="button" data-value="3" aria-label="3 звезды">★</button><button class="star-btn selected" type="button" data-value="4" aria-label="4 звезды">★</button><button class="star-btn selected" type="button" data-value="5" aria-label="5 звёзд">★</button><span class="rating-hint" id="ratingHint">5 из 5</span></div></div>
+<div class="full"><label for="body">Твой отзыв</label><textarea id="body" rows="4" maxlength="700" placeholder="Что понравилось? Что можно улучшить? Поделись впечатлениями…" required></textarea></div>
+<div class="full"><button class="primary" type="submit">Опубликовать отзыв ↗</button><p class="note">Без регистрации. Отзывы сохраняются в памяти браузера на этом устройстве и не отправляются на общий сервер.</p></div>
+</div></form></div></section>
+</main></div>
+<footer>ОТЗЫВ. · РАЗНЫЕ МНЕНИЯ — ОДНО МЕСТО</footer><div class="toast" id="toast" role="status"></div>
 <script>
-(function(){
-'use strict';
+(()=>{'use strict';
 const $=id=>document.getElementById(id);
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
-function particle(symbol,color){for(let i=0;i<35;i++){const el=document.createElement('span');el.textContent=symbol;el.style.cssText='position:fixed;left:'+Math.random()*100+'vw;top:-25px;z-index:15;pointer-events:none;color:'+color+';font-size:'+(12+Math.random()*22)+'px;animation:fall '+(2+Math.random()*2)+'s linear forwards';document.body.appendChild(el);setTimeout(()=>el.remove(),4300)}}
-function starfield(){const c=$('stars'),ctx=c.getContext('2d');if(!ctx)return;let w=0,h=0,stars=[];function resize(){const d=Math.min(devicePixelRatio||1,2);w=c.width=Math.floor(innerWidth*d);h=c.height=Math.floor(innerHeight*d);c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';stars=Array.from({length:Math.min(180,Math.floor(innerWidth/6))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,a:Math.random()*.7+.2,s:Math.random()*.7+.2}))}function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.a+=Math.sin(Date.now()*.001*p.s)*.002;ctx.globalAlpha=Math.max(.15,Math.min(.9,p.a));ctx.fillStyle='#e3ddff';ctx.beginPath();ctx.arc(p.x,p.y,p.r*(Math.min(devicePixelRatio||1,2)),0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw()}
-$('portal').addEventListener('click',()=>{document.getElementById('planetLab').scrollIntoView({behavior:'smooth'});toast('Космическая лаборатория открыта ✦');particle('✦','#bba5ff')});
-$('portal').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('portal').click()}});
-starfield();
-
-/* Interactive planet sandbox */
-(function(){
- const canvas=document.getElementById('spaceCanvas'); if(!canvas)return;
- const ctx=canvas.getContext('2d'); const count=document.getElementById('planetCount');
- const palette=['#7b8cff','#68d9d0','#f3a6d5','#e8bd78','#9a86ee','#72b8ee','#b4e58b','#f08d83'];
- let w=0,h=0,dpr=1,planets=[],stars=[],drag=null,gravity=false,last=0;
- const rand=(a,b)=>a+Math.random()*(b-a);
- function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.floor(w*h/4200)},()=>({x:Math.random()*w,y:Math.random()*h,r:rand(.4,1.5),a:rand(.15,.8)}));}
- function make(x=rand(35,w-35),y=rand(35,h-35),r=rand(12,25)){planets.push({x,y,vx:rand(-.45,.45),vy:rand(-.45,.45),r,color:palette[Math.floor(Math.random()*palette.length)],phase:rand(0,6.28),ring:Math.random()<.22});updateCount();}
- function updateCount(){count.textContent='Планет: '+planets.length;}
- function seed(){planets=[];make(w*.5,h*.5,31);make(w*.27,h*.35,19);make(w*.73,h*.3,24);make(w*.33,h*.72,13);make(w*.77,h*.7,16);updateCount();}
- function pos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
- function hit(p,x,y){return Math.hypot(p.x-x,p.y-y)<p.r+8;}
- canvas.addEventListener('pointerdown',e=>{const q=pos(e);for(let i=planets.length-1;i>=0;i--){if(hit(planets[i],q.x,q.y)){drag=planets[i];canvas.classList.add('dragging');canvas.setPointerCapture(e.pointerId);drag.vx=drag.vy=0;return;}}});
- canvas.addEventListener('pointermove',e=>{if(!drag)return;const q=pos(e);drag.x=q.x;drag.y=q.y;});
- function release(){drag=null;canvas.classList.remove('dragging');}
- canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
- canvas.addEventListener('dblclick',e=>{const q=pos(e);make(q.x,q.y,rand(13,25));});
- document.getElementById('addPlanet').addEventListener('click',()=>make(rand(35,w-35),rand(35,h-35)));
- document.getElementById('addMoon').addEventListener('click',()=>{const p=planets[Math.floor(Math.random()*planets.length)];if(p)make(p.x+rand(-65,65),p.y+rand(-65,65),rand(7,12));else make();});
- document.getElementById('gravityToggle').addEventListener('click',e=>{gravity=!gravity;e.currentTarget.textContent=gravity?'☀️ Гравитация: вкл.':'☀️ Гравитация: выкл.';});
- document.getElementById('scatterPlanets').addEventListener('click',()=>{planets.forEach(p=>{p.vx=rand(-3,3);p.vy=rand(-3,3);});});
- document.getElementById('clearPlanets').addEventListener('click',()=>{planets=[];updateCount();});
- function drawPlanet(p,t){ctx.save();ctx.translate(p.x,p.y);if(p.ring){ctx.strokeStyle=p.color+'99';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(0,0,p.r*1.65,p.r*.48,-.35,0,Math.PI*2);ctx.stroke();}
- const g=ctx.createRadialGradient(-p.r*.35,-p.r*.4,1,0,0,p.r*1.25);g.addColorStop(0,'#ffffff');g.addColorStop(.12,p.color);g.addColorStop(1,'#10152d');ctx.shadowColor=p.color;ctx.shadowBlur=18;ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,p.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
- ctx.globalAlpha=.18;ctx.strokeStyle='#fff';ctx.lineWidth=1;for(let k=-1;k<=1;k++){ctx.beginPath();ctx.ellipse(0,k*p.r*.22,p.r*.82,p.r*.18,0,0,Math.PI*2);ctx.stroke();}ctx.restore();}
- function frame(t){const dt=Math.min((t-last)/16.67||1,2);last=t;ctx.clearRect(0,0,w,h);
- const bg=ctx.createRadialGradient(w*.5,h*.5,5,w*.5,h*.5,Math.max(w,h)*.75);bg.addColorStop(0,'#111d3b');bg.addColorStop(1,'#040817');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- for(const s of stars){ctx.globalAlpha=s.a*(.75+.25*Math.sin(t*.001+s.x));ctx.fillStyle='#dce7ff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
- if(gravity&&!drag){const cx=w/2,cy=h/2;for(const p of planets){const dx=cx-p.x,dy=cy-p.y,dist=Math.max(70,Math.hypot(dx,dy));p.vx+=dx/dist*.012*dt;p.vy+=dy/dist*.012*dt;}}
- for(let i=0;i<planets.length;i++){const p=planets[i];if(!drag||p!==drag){p.x+=p.vx*dt;p.y+=p.vy*dt;}p.vx*=.999;p.vy*=.999;
- if(p.x<p.r||p.x>w-p.r)p.vx*=-.85;if(p.y<p.r||p.y>h-p.r)p.vy*=-.85;p.x=Math.max(p.r,Math.min(w-p.r,p.x));p.y=Math.max(p.r,Math.min(h-p.r,p.y));
- for(let j=i+1;j<planets.length;j++){const b=planets[j],dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy),min=p.r+b.r;if(d>0&&d<min){const nx=dx/d,ny=dy/d,over=(min-d)/2;if(p!==drag){p.x-=nx*over;p.y-=ny*over;}if(b!==drag){b.x+=nx*over;b.y+=ny*over;}const rel=(b.vx-p.vx)*nx+(b.vy-p.vy)*ny;if(rel<0){if(p!==drag){p.vx+=rel*nx*.7;p.vy+=rel*ny*.7;}if(b!==drag){b.vx-=rel*nx*.7;b.vy-=rel*ny*.7;}}}}
- drawPlanet(p,t);}
- if(gravity){ctx.beginPath();ctx.arc(w/2,h/2,10,0,Math.PI*2);const sun=ctx.createRadialGradient(w/2-3,h/2-3,1,w/2,h/2,18);sun.addColorStop(0,'#fff6b0');sun.addColorStop(.4,'#ffb94d');sun.addColorStop(1,'#ff7c38');ctx.fillStyle=sun;ctx.shadowColor='#ffb94d';ctx.shadowBlur=30;ctx.fill();ctx.shadowBlur=0;}
- requestAnimationFrame(frame);}
- addEventListener('resize',()=>{resize();});resize();seed();requestAnimationFrame(frame);
-})();
-
+const cats=['Все','Игры','Фильмы и сериалы','Приложения и сайты','Техника','Еда и напитки','Места','Музыка','Другое'];
+let rating=5,active='Все';
+const key='otzyv-reviews-v1';
+let reviews=[];
+try{reviews=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(reviews))reviews=[];}catch{reviews=[];}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+function renderCats(){$('categories').innerHTML=cats.map(c=>'<button type="button" class="chip '+(active===c?'active':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join('');$('categories').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.cat;renderCats();render()}))}
+function render(){let list=reviews.filter(r=>(active==='Все'||r.category===active)&&((r.item+' '+r.body+' '+r.category).toLowerCase().includes($('search').value.toLowerCase())));const sort=$('sort').value;if(sort==='high')list.sort((a,b)=>b.rating-a.rating);else if(sort==='low')list.sort((a,b)=>a.rating-b.rating);else list.sort((a,b)=>b.created-a.created);
+$('totalCount').textContent=reviews.length;$('reviewList').innerHTML=list.length?list.map(r=>'<article class="review"><div class="review-top"><div><h3>'+esc(r.item)+'</h3><div class="meta">'+new Date(r.created).toLocaleDateString('ru-RU')+'</div></div><div class="stars" aria-label="'+r.rating+' из 5">'+stars(r.rating)+'</div></div><p>'+esc(r.body).replace(/\n/g,'<br>')+'</p><span class="tag">'+esc(r.category)+'</span></article>').join(''):'<div class="empty">Пока здесь нет отзывов. Будь первым, кто поделится мнением!</div>'}
+$('categories').addEventListener('click',e=>{if(e.target.matches('button[data-cat]')){active=e.target.dataset.cat;renderCats();render()}});
+$('search').addEventListener('input',render);$('sort').addEventListener('change',render);
+$('rating').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{rating=Number(b.dataset.value);$('rating').querySelectorAll('button').forEach(x=>x.classList.toggle('selected',Number(x.dataset.value)<=rating));$('ratingHint').textContent=rating+' из 5'}));
+$('reviewForm').addEventListener('submit',e=>{e.preventDefault();const item=$('item').value.trim(),body=$('body').value.trim();if(!item||!body)return;reviews.push({item,body,category:$('category').value,rating,created:Date.now()});try{localStorage.setItem(key,JSON.stringify(reviews));}catch{}$('reviewForm').reset();rating=5;$('rating').querySelectorAll('button').forEach(b=>b.classList.add('selected'));$('ratingHint').textContent='5 из 5';active='Все';renderCats();render();toast('Отзыв добавлен на этом устройстве!');document.getElementById('reviews').scrollIntoView({behavior:'smooth'});});
+renderCats();render();
 })();
 </script>
-</body>
-</html>
+</body></html>
